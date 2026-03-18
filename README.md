@@ -4,30 +4,70 @@ Hydrocarbon Dew Point Calculator using NeqSim (Peng-Robinson EoS + UNIFAC_UMRPRU
 
 ## Quick Start
 
-### Backend (Python/NeqSim)
+### Step 1 — Backend (Python 3.10 + NeqSim)
 
-```bash
+> **Important:** Use Python 3.10. `neqsim==2.5.35` requires `numpy==1.26.4` which has no pre-built wheel for Python 3.11+. Using a higher Python version will cause a build failure.
+
+**Check Python 3.10 is available:**
+```cmd
+py -3.10 --version
+# Expected: Python 3.10.x
+```
+
+**Create and activate the virtual environment:**
+```cmd
+cd app
+py -3.10 -m venv .venv310
+.venv310\Scripts\activate
+```
+
+> You should see `(.venv310)` in your prompt. Always activate this environment before running the backend.
+
+**Install dependencies (with venv active):**
+```cmd
 pip install neqsim==2.5.35 numpy==1.26.4 pandas flask flask-cors scipy
+```
+
+**Start the backend:**
+```cmd
 python backend.py
 # Runs on http://localhost:5000
 ```
+
+**Common mistake — wrong Python:** If you see `ImportError: cannot import name 'jNeqSim'`, you are using the system Python instead of `.venv310`. Re-activate the venv and retry.
 
 **API endpoints:**
 - `GET  /api/health` — engine status
 - `POST /api/calculate` — full pipeline (envelope + dew points + validated trend)
 - `POST /api/envelope` — phase envelope only
 - `POST /api/dewpoints` — dew temps at specific pressures
+- `POST /api/variations` — phase envelopes across component mol% variations
 
-### Frontend (React)
+---
 
-The `app.jsx` artifact runs directly in Claude's artifact viewer. It embeds pre-computed NeqSim results for instant rendering.
+### Step 2 — Frontend (React + Vite)
 
-To run standalone:
-```bash
-npx create-react-app hcdp-app
-cp app.jsx hcdp-app/src/App.jsx
-cd hcdp-app && npm install recharts && npm start
+> Run in a **separate terminal** while the backend is running.
+
+**Option A — Existing Vite app (recommended):**
+```cmd
+cd app
+npm install
+npm run dev
+# Opens at http://localhost:3000
 ```
+
+**Option B — Create React App (standalone):**
+```cmd
+npx create-react-app hcdp-app
+cp app/app.jsx hcdp-app/src/App.jsx
+cd hcdp-app
+npm install recharts
+npm start
+# Opens at http://localhost:3000
+```
+
+> The frontend proxies `/api` requests to `http://localhost:5000`. Both processes must be running simultaneously.
 
 ## CRISP-DM Pipeline
 

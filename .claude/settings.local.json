@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:UsersharryDocumentsIVG_appivigilant-neqsimapp.venv310Scriptspip show:*)"
+    ]
+  }
+}

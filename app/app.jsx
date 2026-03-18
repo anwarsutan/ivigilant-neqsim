@@ -183,12 +183,14 @@ export default function App() {
   const [varyComponent, setVaryComponent] = useState("methane");
   const [variations, setVariations] = useState(null);
   const [vLoading, setVLoading] = useState(false);
+  const [vError, setVError] = useState(null);
   const [selectedVariation, setSelectedVariation] = useState(null);
 
   const VARY_COLORS = ["#e63946","#4895ef","#2ec4b6","#f4a261","#ff6b6b","#a78bfa","#fb923c"];
 
   const fetchVariations = useCallback(async (comp) => {
     setVLoading(true);
+    setVError(null);
     setSelectedVariation(null);
     const baseVal = editComp[comp] || 0;
     const step = Math.max(baseVal * 0.01, 0.005);
@@ -203,10 +205,18 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ component: comp, values, baseComponents: editComp })
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       const data = await res.json();
-      if (data.success) setVariations(data.variations);
-    } catch { /* silent */ }
-    finally { setVLoading(false); }
+      if (data.success) {
+        setVariations(data.variations);
+      } else {
+        throw new Error(data.error || "Backend returned failure");
+      }
+    } catch (e) {
+      setVError(e.message);
+    } finally {
+      setVLoading(false);
+    }
   }, [editComp]);
 
   const tabs = [
@@ -412,7 +422,17 @@ export default function App() {
                 </button>
               </div>
 
-              {!variations && !vLoading && (
+              {vError && (
+                <div style={{background:K.s,borderRadius:10,padding:20,border:`1px solid ${K.r}`,
+                  color:K.a,fontSize:12,marginBottom:12}}>
+                  <b>Error:</b> {vError}
+                  <div style={{marginTop:6,fontSize:11,color:K.td}}>
+                    Make sure the backend is running: <code style={{background:K.sl,padding:"1px 6px",borderRadius:3}}>python backend.py</code>
+                  </div>
+                </div>
+              )}
+
+              {!variations && !vLoading && !vError && (
                 <div style={{background:K.s,borderRadius:10,padding:40,border:`1px solid ${K.bd}`,
                   textAlign:"center",color:K.td,fontSize:13}}>
                   Select a component and click <b>Calculate Variations</b> to compare
