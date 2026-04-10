@@ -16,7 +16,39 @@ const FALLBACK = {
     {n:7,p:50.0,tk:259.78,tc:-13.37},{n:8,p:56.6,tk:257.61,tc:-15.54},
     {n:9,p:63.3,tk:254.53,tc:-18.62},{n:10,p:70.0,tk:250.17,tc:-22.98}
   ],
-  comp:{nitrogen:1.5038,CO2:0.5295,methane:92.8303,ethane:3.497,propane:0.4182,"i-butane":0.38,"n-butane":0.0582,"i-pentane":0.062,"n-pentane":0.0158,"2-m-C5":0.0437,"3-m-C5":0.0252,"n-hexane":0.0069,"n-heptane":0.0422}
+  // comp:{"nitrogen":0.258178,"CO2":0.493548,"methane":91.812941,
+  //   "ethane":4.207966,"propane":1.585725,"i-butane":0.321649,
+  //   "n-butane":0.565527,"i-pentane":0.216916,"n-pentane":0.215255,
+  //   "n-hexane":0.176911,"n-heptane":0.112991,"n-octane":0.025624,"n-nonane":0.00677}
+
+  // comp:{"nitrogen":0.6,"CO2":0.2,"methane":87.752782,
+  //   "ethane":6.097512,"propane":2.825495,"i-butane":0.411698,
+  //   "n-butane":0.856103,"i-pentane":0.3218,"n-pentane":0.390540,
+  //   "n-hexane":0.368910,"n-heptane":0.147190,"n-octane":0.014250,"n-nonane":0.013720}
+
+  // comp:{"nitrogen":0.3069,"CO2":0.3816,"methane":86.8762,
+  //   "ethane":6.5117,"propane":3,"i-butane":0.5836,
+  //   "n-butane":1.0397,"i-pentane":0.393,"n-pentane":0.3851,
+  //   "n-hexane":0.2986,"n-heptane":0.1723,"n-octane":0.0425,"n-nonane":0.0018}
+
+  comp:{"nitrogen":0.6,"CO2":0.2,"methane":87.752782,
+    "ethane":6.097512,"propane":2.825495,"i-butane":0.411698,
+    "n-butane":0.856103,"i-pentane":0.3218,"n-pentane":0.390540,
+    "2,2-dimethylbutane":0.015363,"2,3-dimethylbutane":0.022223,"2-Methylpentane":0.101938,
+    "3-methylpentane":0.055924,"n-hexane":0.103642,"benzene":0.020027,
+    "methylcyclopentane":0.004461,"cyclohexane":0.045331,"2,2-dimethylpentane":0.048801,
+    "2,4-dimethylpentane":0.00113,"2,3-dimethylpentane":0.001457,"2-methylhexane":0.015946,
+    "3-methylhexane":0.010432,"n-heptane":0.016622,"toluene":0.006726,
+    "11-DM-cy-C5":0.002597,"cis-1,3-Dimethylcyclopentane":0.004204,"ethylcyclopentane":0.001359,
+    "trans-1,2-dimethylcyclopentane":0.006764,"1,trans-3-dimethylcyclopentane":0.003544,"methylcyclohexane":0.027609,
+    "2,2-dimethylhexane":0.000889,"2,3-dimethylhexane":0.000546,"2,4-dimethylhexane":0.000655,
+    "2,5-dimethylhexane":0.000566,"3,3-dimethylhexane":0.000257,"2,3,4-trimethylpentane":0.000207,
+    "2-methylheptane":0.001525,"3-methylheptane":0.001702,"4-methylheptane":0.000716,
+    "n-octane":0.001257,"m-Xylene":0.000094,"o-Xylene":0.000094,
+    "p-Xylene":0.000094,"ethylbenzene":0.0002,"1,1-dimethylcyclohexane":0.000277,
+    "trans-1,2-Dimethylcyclohexane":0.000747,"ethylcyclohexane":0.001189,"1,2,4-trimethylcyclopentane":0.000719,
+    "cis-1,4-Dimethylcyclohexane":0.0018,"1,1,3-trimethylcyclopentane":0.000716,
+    "n-nonane":0.006942,"nC10":0.006778}  
 };
 
 const LOGO = "/logo.jpeg";
@@ -166,9 +198,9 @@ export default function App() {
 
   useEffect(() => { fetchWithComp(editComp); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const dewCurve = D.dewT.map((t,i) => ({T:t, P:D.dewP[i]}));
-  const bubCurve = D.bubT.map((t,i) => ({T:t, P:D.bubP[i]}));
-  const trendScatter = D.tp.map(p => ({T:p.tk, P:p.p}));
+  const dewCurve = D.dewT.map((t,i) => ({T:t-273.15, P:D.dewP[i]}));
+  const bubCurve = D.bubT.map((t,i) => ({T:t-273.15, P:D.bubP[i]}));
+  const trendScatter = D.tp.map(p => ({T:p.tk-273.15, P:p.p}));
   const getPhase = () => {
     const {T, P} = opPt;
     const dIdx = D.dewP.reduce((best, p, i) => Math.abs(p - P) < Math.abs(D.dewP[best] - P) ? i : best, 0);
@@ -234,7 +266,7 @@ export default function App() {
       fontFamily:"'Segoe UI',system-ui,sans-serif",overflow:"hidden"}}>
 
       {/* SIDEBAR */}
-      <aside style={{width:sidebar?280:0,minWidth:sidebar?280:0,background:"#141626",
+      <aside style={{width:sidebar?500:0,minWidth:sidebar?500:0,background:"#141626",
         borderRight:`1px solid ${K.bd}`,transition:"all .3s",overflow:"hidden",
         display:"flex",flexDirection:"column"}}>
         <div style={{padding:"14px 16px",borderBottom:`1px solid ${K.bd}`,display:"flex",
@@ -256,7 +288,7 @@ export default function App() {
                   <span style={{color:K.td,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{k}</span>
                   <input type="number" value={v} step="0.01"
                     onChange={e => updateComp(k, e.target.value)}
-                    style={{width:58,padding:"2px 4px",background:K.bg,border:`1px solid ${K.bd}`,
+                    style={{width:75,padding:"2px 4px",background:K.bg,border:`1px solid ${K.bd}`,
                       borderRadius:3,color:K.t,fontSize:10,fontFamily:"monospace",
                       textAlign:"right",outline:"none"}}/>
                 </div>
@@ -284,13 +316,13 @@ export default function App() {
             <div style={{display:"grid",gap:8}}>
               <div style={{padding:"10px 12px",background:K.sl,borderRadius:8,borderLeft:`3px solid ${K.r}`}}>
                 <div style={{fontSize:9,color:K.td}}>Cricondenbar Pressure</div>
-                <div style={{fontSize:20,fontWeight:700,color:K.a}}>{D.cb.P.toFixed(1)} bar</div>
+                <div style={{fontSize:20,fontWeight:700,color:K.a}}>{D.cb.P.toFixed(4)} bara ({D.cb.P.toFixed(4)-1.01325} barg)</div>
                 <div style={{fontSize:10,color:K.td}}>at {D.cb.T.toFixed(1)} K ({D.cb.Tc}°C)</div>
               </div>
               <div style={{padding:"10px 12px",background:K.sl,borderRadius:8,borderLeft:`3px solid ${K.b}`}}>
                 <div style={{fontSize:9,color:K.td}}>Cricondentherm Temperature</div>
-                <div style={{fontSize:20,fontWeight:700,color:K.b}}>{D.ct.T.toFixed(1)} K</div>
-                <div style={{fontSize:10,color:K.td}}>{D.ct.Tc}°C at {D.ct.P.toFixed(1)} bar</div>
+                <div style={{fontSize:20,fontWeight:700,color:K.b}}>{D.ct.Tc} °C</div>
+                <div style={{fontSize:10,color:K.td}}>{D.ct.T.toFixed(1)}°K at {D.ct.P.toFixed(1)-1.01325} barg</div>
               </div>
             </div>
           </Section>
@@ -367,7 +399,7 @@ export default function App() {
                 <ResponsiveContainer width="100%" height={440}>
                   <ComposedChart margin={{top:20,right:30,bottom:60,left:30}}>
                     <CartesianGrid strokeDasharray="3 3" stroke={K.bd}/>
-                    <XAxis type="number" dataKey="T" domain={[110,270]}
+                    <XAxis type="number" dataKey="T" domain={["auto","auto"]}
                       stroke={K.td} tick={{fill:K.td,fontSize:11}} tickCount={9}
                       label={{value:"Temperature [K]",position:"insideBottom",offset:-5,fill:K.td,fontSize:12}}/>
                     <YAxis type="number" dataKey="P" domain={[0,85]}
@@ -377,14 +409,14 @@ export default function App() {
                     <Legend wrapperStyle={{fontSize:12,paddingTop:16}}/>
                     <Line data={dewCurve} type="monotone" dataKey="P" name="Dew Point Curve" stroke={K.b} strokeWidth={2.5} dot={false}/>
                     <Line data={bubCurve} type="monotone" dataKey="P" name="Bubble Point Curve" stroke={K.y} strokeWidth={2.5} dot={false}/>
-                    <ReferenceDot x={D.cb.T} y={D.cb.P} r={6} fill={K.a} stroke="#fff" strokeWidth={2}/>
-                    <ReferenceDot x={D.ct.T} y={D.ct.P} r={6} fill={K.g} stroke="#fff" strokeWidth={2}/>
+                    <ReferenceDot x={D.cb.Tc} y={D.cb.P} r={6} fill={K.a} stroke="#fff" strokeWidth={2}/>
+                    <ReferenceDot x={D.ct.Tc} y={D.ct.P} r={6} fill={K.g} stroke="#fff" strokeWidth={2}/>
                   </ComposedChart>
                 </ResponsiveContainer>
                 <div style={{display:"flex",gap:20,justifyContent:"center",marginTop:8,fontSize:11,color:K.td}}>
                   <span>
                     <span style={{display:"inline-block",width:8,height:8,borderRadius:"50%",background:K.a,marginRight:4}}/>
-                    Cricondenbar ({D.cb.P.toFixed(2)} bar)
+                    Cricondenbar ({D.cb.P.toFixed(4)} bar)
                   </span>
                   <span>
                     <span style={{display:"inline-block",width:8,height:8,borderRadius:"50%",background:K.g,marginRight:4}}/>
@@ -477,7 +509,7 @@ export default function App() {
                               <div style={{background:K.bg,border:`1px solid ${K.bd}`,borderRadius:6,
                                 padding:"10px 14px",color:K.t,fontSize:11,boxShadow:"0 4px 16px rgba(0,0,0,.5)",maxWidth:280}}>
                                 <div style={{fontWeight:700,color,marginBottom:4}}>{p.name}</div>
-                                <div>T: {p.payload.T?.toFixed(2)} K ({(p.payload.T-273.15)?.toFixed(2)}°C)</div>
+                                <div>T: {p.payload.T?.toFixed(2)} °C ({(p.payload.T+273.15)?.toFixed(2)}°K)</div>
                                 <div>P: {p.payload.P?.toFixed(2)} bar</div>
                                 {v && (
                                   <>

@@ -17,13 +17,13 @@ import neqsim
 from neqsim.thermo.thermoTools import fluid, dewt, bubt, dewp, bubp
 from neqsim.neqsimpython import jNeqSim
 
+
 # ─── Default simplified composition (from HCDP.ipynb Cell 13/14/15) ─
 DEFAULT_COMPONENTS = {
-    'nitrogen': 1.5038, 'CO2': 0.5295, 'methane': 92.8303,
-    'ethane': 3.4970, 'propane': 0.4182, 'i-butane': 0.3800,
-    'n-butane': 0.0582, 'i-pentane': 0.0620, 'n-pentane': 0.0158,
-    '2-m-C5': 0.0437, '3-m-C5': 0.0252, 'n-hexane': 0.0069,
-    'n-heptane': 0.0422
+    "nitrogen":0.258178,"CO2":0.493548,"methane":91.812941,
+    "ethane":4.207966,"propane":1.585725,"i-butane":0.321649,
+    "n-butane":0.565527,"i-pentane":0.216916,"n-pentane":0.215255,
+    "n-hexane":0.176911,"n-heptane":0.112991,"n-octane":0.025624,"n-nonane":0.00677
 }
 
 DEFAULT_PRESSURES = [10.0, 16.6, 23.3, 30.0, 36.6, 43.3, 50.0, 56.6, 63.3, 70.0]
@@ -34,7 +34,8 @@ def create_fluid(components, eos='pr'):
     f = fluid(eos)
     for name, value in components.items():
         f.addComponent(name, value)
-    f.setMixingRule("HV", "UNIFAC_UMRPRU")
+    f.setMixingRule("classic")
+    #f.setMixingRule("HV", "UNIFAC_UMRPRU")
     return f
 
 
@@ -56,9 +57,14 @@ def calculate_phase_envelope(components, eos='pr'):
 
     # Find cricondenbar (max pressure on dew curve)
     max_p_idx = int(np.argmax(dewP))
+#    cricondenbar = {
+#        'T_K': dewT[max_p_idx], 'P_bar': dewP[max_p_idx],
+#        'T_C': round(dewT[max_p_idx] - 273.15, 2)
+#    }
     cricondenbar = {
-        'T_K': dewT[max_p_idx], 'P_bar': dewP[max_p_idx],
-        'T_C': round(dewT[max_p_idx] - 273.15, 2)
+        'T_K': round(float(dewT[max_p_idx]), 4),
+        'P_bar': round(float(dewP[max_p_idx]), 4),
+        'T_C': round(float(dewT[max_p_idx] - 273.15), 4)
     }
 
     # Find cricondentherm (max temperature on dew curve)
