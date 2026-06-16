@@ -21,6 +21,11 @@ const FALLBACK = {
   //   "n-butane":0.565527,"i-pentane":0.216916,"n-pentane":0.215255,
   //   "n-hexane":0.176911,"n-heptane":0.112991,"n-octane":0.025624,"n-nonane":0.00677}
 
+  comp:{"nitrogen":0.1623,"CO2":0.028,"methane":90.0816,
+    "ethane":9.3698,"propane":0.2871,"i-butane":0.0248,
+    "n-butane":0.0492,"i-pentane":0.0146,"n-pentane":0.0148,
+    "n-hexane":0.0116,"n-heptane":0.0055,"n-octane":0.0013,"n-nonane":0.0011}
+
   // comp:{"nitrogen":0.6,"CO2":0.2,"methane":87.752782,
   //   "ethane":6.097512,"propane":2.825495,"i-butane":0.411698,
   //   "n-butane":0.856103,"i-pentane":0.3218,"n-pentane":0.390540,
@@ -30,6 +35,21 @@ const FALLBACK = {
   //   "ethane":6.5117,"propane":3,"i-butane":0.5836,
   //   "n-butane":1.0397,"i-pentane":0.393,"n-pentane":0.3851,
   //   "n-hexane":0.2986,"n-heptane":0.1723,"n-octane":0.0425,"n-nonane":0.0018}
+
+    // comp:{"nitrogen":2.4768,"CO2":3.4061,"methane":79.839,
+    // "ethane":5.909,"propane":4.416,"i-butane":0.7464,
+    // "n-butane":1.8961,"i-pentane":0.5146,"n-pentane":0.5035,
+    // "n-hexane":0.2218,"n-heptane":0.0698}
+
+    // comp:{"nitrogen":2.673541,"CO2":1.925446,"methane":65.9583,
+    // "ethane":14.901876,"propane":8.603095,"i-butane":1.162013,
+    // "n-butane":2.985929,"i-pentane":0.641354,"n-pentane":0.827618,
+    // "n-hexane":0.260359,"n-heptane":0.06047}
+    
+    // comp:{"nitrogen":2.6735,"CO2":1.9254,"methane":88.5411,
+    // "ethane":4,"propane":2,"i-butane":0.3,
+    // "n-butane":0.3,"i-pentane":0.1,"n-pentane":0.1,
+    // "n-hexane":0.03,"n-heptane":0.03}
 
   // comp:{"nitrogen":0.6,"CO2":0.2,"methane":87.752782,
   //   "ethane":6.097512,"propane":2.825495,"i-butane":0.411698,
@@ -198,60 +218,60 @@ const FALLBACK = {
 // "nC10":0.007047815
 // }
 
-comp:{
-"nitrogen":0.338720383,
-"CO2":0.274192512,
-"methane":85.5269,
-"ethane":7.376617049,
-"propane":3.500840725,
-"i-butane":0.637006063,
-"n-butane":1.079015637,
-"i-pentane":0.364550614,
-"n-pentane":0.367943551,
-"2,2-dimethylbutane":0.013215741,
-"2,3-dimethylbutane":0.019116645,
-"2-Methylpentane":0.087688762,
-"3-methylpentane":0.048106966,
-"n-hexane":0.089154411,
-"benzene":0.01722773,
-"methylcyclopentane":0.003837832,
-"cyclohexane":0.038994805,
-"2,2-dimethylpentane":0.056183903,
-"2,4-dimethylpentane":0.001300765,
-"2,3-dimethylpentane":0.001677445,
-"2-methylhexane":0.018358471,
-"3-methylhexane":0.012009739,
-"n-heptane":0.019136368,
-"toluene":0.007743003,
-"11-DM-cy-C5":0.002989321,
-"cis-1,3-Dimethylcyclopentane":0.004840242,
-"ethylcyclopentane":0.001565057,
-"trans-1,2-dimethylcyclopentane":0.007786702,
-"1,trans-3-dimethylcyclopentane":0.004080692,
-"methylcyclohexane":0.031785621,
-"2,2-dimethylhexane":0.001540569,
-"2,3-dimethylhexane":0.000946969,
-"2,4-dimethylhexane":0.00113566,
-"2,5-dimethylhexane":0.00098049,
-"3,3-dimethylhexane":0.000445283,
-"2,3,4-trimethylpentane":0.000359131,
-"2-methylheptane":0.002642591,
-"3-methylheptane":0.00294859,
-"4-methylheptane":0.001240331,
-"n-octane":0.002178207,
-"m-Xylene":0.0001633,
-"o-Xylene":0.0001633,
-"p-Xylene":0.0001633,
-"ethylbenzene":0.000345757,
-"1,1-dimethylcyclohexane":0.00047973,
-"trans-1,2-Dimethylcyclohexane":0.001294185,
-"ethylcyclohexane":0.002059545,
-"1,2,4-trimethylcyclopentane":0.001246064,
-"cis-1,4-Dimethylcyclohexane":0.003119028,
-"1,1,3-trimethylcyclopentane":0.001241079,
-"n-nonane":0.011496452,
-"nC10":0.011223548
-}
+// comp:{
+// "nitrogen":0.338720383,
+// "CO2":0.274192512,
+// "methane":85.5269,
+// "ethane":7.376617049,
+// "propane":3.500840725,
+// "i-butane":0.637006063,
+// "n-butane":1.079015637,
+// "i-pentane":0.364550614,
+// "n-pentane":0.367943551,
+// "2,2-dimethylbutane":0.013215741,
+// "2,3-dimethylbutane":0.019116645,
+// "2-Methylpentane":0.087688762,
+// "3-methylpentane":0.048106966,
+// "n-hexane":0.089154411,
+// "benzene":0.01722773,
+// "methylcyclopentane":0.003837832,
+// "cyclohexane":0.038994805,
+// "2,2-dimethylpentane":0.056183903,
+// "2,4-dimethylpentane":0.001300765,
+// "2,3-dimethylpentane":0.001677445,
+// "2-methylhexane":0.018358471,
+// "3-methylhexane":0.012009739,
+// "n-heptane":0.019136368,
+// "toluene":0.007743003,
+// "11-DM-cy-C5":0.002989321,
+// "cis-1,3-Dimethylcyclopentane":0.004840242,
+// "ethylcyclopentane":0.001565057,
+// "trans-1,2-dimethylcyclopentane":0.007786702,
+// "1,trans-3-dimethylcyclopentane":0.004080692,
+// "methylcyclohexane":0.031785621,
+// "2,2-dimethylhexane":0.001540569,
+// "2,3-dimethylhexane":0.000946969,
+// "2,4-dimethylhexane":0.00113566,
+// "2,5-dimethylhexane":0.00098049,
+// "3,3-dimethylhexane":0.000445283,
+// "2,3,4-trimethylpentane":0.000359131,
+// "2-methylheptane":0.002642591,
+// "3-methylheptane":0.00294859,
+// "4-methylheptane":0.001240331,
+// "n-octane":0.002178207,
+// "m-Xylene":0.0001633,
+// "o-Xylene":0.0001633,
+// "p-Xylene":0.0001633,
+// "ethylbenzene":0.000345757,
+// "1,1-dimethylcyclohexane":0.00047973,
+// "trans-1,2-Dimethylcyclohexane":0.001294185,
+// "ethylcyclohexane":0.002059545,
+// "1,2,4-trimethylcyclopentane":0.001246064,
+// "cis-1,4-Dimethylcyclohexane":0.003119028,
+// "1,1,3-trimethylcyclopentane":0.001241079,
+// "n-nonane":0.011496452,
+// "nC10":0.011223548
+// }
 
 };
 
@@ -526,7 +546,7 @@ export default function App() {
               <div style={{padding:"10px 12px",background:K.sl,borderRadius:8,borderLeft:`3px solid ${K.b}`}}>
                 <div style={{fontSize:9,color:K.td}}>Cricondentherm Temperature</div>
                 <div style={{fontSize:20,fontWeight:700,color:K.b}}>{D.ct.Tc} °C</div>
-                <div style={{fontSize:10,color:K.td}}>{D.ct.T.toFixed(1)}°K at {D.ct.P.toFixed(1)-1.01325} barg</div>
+                <div style={{fontSize:10,color:K.td}}>{(D.ct.T-273.15).toFixed(2)}°C at {(D.ct.P-1.01325).toFixed(2)} barg</div>
               </div>
             </div>
           </Section>
@@ -605,7 +625,7 @@ export default function App() {
                     <CartesianGrid strokeDasharray="3 3" stroke={K.bd}/>
                     <XAxis type="number" dataKey="T" domain={["auto","auto"]}
                       stroke={K.td} tick={{fill:K.td,fontSize:11}} tickCount={9}
-                      label={{value:"Temperature [K]",position:"insideBottom",offset:-5,fill:K.td,fontSize:12}}/>
+                      label={{value:"Temperature [C]",position:"insideBottom",offset:-5,fill:K.td,fontSize:12}}/>
                     <YAxis type="number" dataKey="P" domain={[0,85]}
                       stroke={K.td} tick={{fill:K.td,fontSize:11}}
                       label={{value:"Pressure [bar]",angle:-90,position:"insideLeft",offset:10,fill:K.td,fontSize:12}}/>
@@ -624,7 +644,8 @@ export default function App() {
                   </span>
                   <span>
                     <span style={{display:"inline-block",width:8,height:8,borderRadius:"50%",background:K.g,marginRight:4}}/>
-                    Cricondentherm ({D.ct.T.toFixed(2)} K)
+                    {/* Cricondentherm ({round(D.ct.T-273.15,2)} C) */}
+                    Cricondentherm({(D.ct.T-273.15).toFixed(2)} C)
                   </span>
                 </div>
               </div>
