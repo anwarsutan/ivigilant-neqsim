@@ -17,9 +17,9 @@ py -3.10 --version
 **Create and activate the virtual environment:**
 ```cmd
 cd app
-py -3.10 -m venv .venv310
+''py -3.10 -m venv .venv310
 py -3.10 -m venv .venv_test
-.venv310\Scripts\activate
+''.venv310\Scripts\activate
 .venv_test\Scripts\activate
 ```
 
@@ -27,13 +27,13 @@ py -3.10 -m venv .venv_test
 
 **Install dependencies (with venv active):**
 ```cmd
-pip install neqsim==2.5.35 numpy==1.26.4 pandas flask flask-cors scipy
+'''pip install neqsim==2.5.35 numpy==1.26.4 pandas flask flask-cors scipy
 pip install neqsim==3.7.0 numpy==1.26.4 pandas flask flask-cors scipy
 ```
 
 **Start the backend:**
 ```cmd
-python backend.py
+'''python backend.py
 python backend_venv_test.py
 # Runs on http://localhost:5000
 ```
